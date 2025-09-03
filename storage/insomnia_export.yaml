@@ -1,0 +1,278 @@
+type: collection.insomnia.rest/5.0
+name: Telemedicine Scheduling API
+meta:
+  id: wrk_30af04ef82ab442581e13040190c401d
+  created: 1756503779905
+  modified: 1756503779905
+  description: ""
+collection:
+  - name: Specializations
+    meta:
+      id: fld_043a14cb845b48b7b6ad5f1c2cdb6784
+      created: 0
+      modified: 0
+      sortKey: -1756503779909
+      description: ""
+    children:
+      - url: "{{ base_url }}/api/specializations"
+        name: GET /api/specializations - List
+        meta:
+          id: req_415ce5af04f348bca1266dadd03e485e
+          created: 0
+          modified: 0
+          isPrivate: false
+          description: ""
+          sortKey: 0
+        method: GET
+        headers:
+          - name: Accept
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Doctors
+    meta:
+      id: fld_14a7dcaf6f384561bccca9eab14ed5af
+      created: 0
+      modified: 1756735264723
+      sortKey: -1756503780010
+      description: ""
+    children:
+      - url: "{{ base_url }}/api/doctors"
+        name: GET /api/doctors - List & Search
+        meta:
+          id: req_bfd5f167d91f4a42a7769f1a3a78e9d6
+          created: 0
+          modified: 1756928056163
+          isPrivate: false
+          description: ""
+          sortKey: 0
+        method: GET
+        parameters:
+          - id: pair_15b8648fc1a94c459bae700c7cd30404
+            name: search
+            value: ""
+            description: ""
+            disabled: false
+          - id: pair_547eb15138e64ae5b8ad0e03ee2bbf6f
+            name: specialization_id
+            value: ""
+            description: ""
+            disabled: false
+          - id: pair_0d004e78af2545f88dd15de44ded923f
+            name: per_page
+            value: "50"
+            description: ""
+            disabled: false
+        headers:
+          - name: Accept
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Appointments
+    meta:
+      id: fld_25750c8b67904104bfde0904908d345f
+      created: 0
+      modified: 0
+      sortKey: -1756503779910
+      description: ""
+    children:
+      - url: "{{ base_url }}/api/appointment"
+        name: POST /api/appointment - Create
+        meta:
+          id: req_6c4328cd07484061be188067220b0056
+          created: 0
+          modified: 1756928994493
+          isPrivate: false
+          description: ""
+          sortKey: 0
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "doctor_id": "{{ doctor_id }}",
+              "patient_name": "John Doe",
+              "patient_email": "john@example.com",
+              "date_time": "{{ date }}T10:30:00Z"
+            }
+        headers:
+          - name: Accept
+            value: application/json
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ base_url }}/api/appointment/{{ appointment_id }}"
+        name: DELETE /api/appointment/{id} - Cancel
+        meta:
+          id: req_70b4c8b83cbc485f948bcf5ff1bb8e38
+          created: 0
+          modified: 1756928991407
+          isPrivate: false
+          description: ""
+          sortKey: 0
+        method: DELETE
+        headers:
+          - name: Accept
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ base_url }}/api/appointment/{{ appointment_id }}"
+        name: GET /api/appointment/{id} - Show
+        meta:
+          id: req_8a66e4eb65d94c5292129fc844dde340
+          created: 0
+          modified: 1756928987067
+          isPrivate: false
+          description: ""
+          sortKey: 0
+        method: GET
+        headers:
+          - name: Accept
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Time Slots
+    meta:
+      id: fld_697eff9a551d435cac05356328316631
+      created: 0
+      modified: 0
+      sortKey: -1756503779910
+      description: ""
+    children:
+      - url: "{{ base_url }}/api/timeslots"
+        name: GET /api/timeslots - List (by doctor/date)
+        meta:
+          id: req_b8b5d239392841e1901be3d2ee03baf7
+          created: 0
+          modified: 1756928586285
+          isPrivate: false
+          description: ""
+          sortKey: 0
+        method: GET
+        parameters:
+          - id: pair_8f4c836b46624cc083a1137f5d44173f
+            name: doctor_id
+            value: "{{ doctor_id }}"
+            description: ""
+            disabled: false
+          - id: pair_94a46a71fdc647ea9f4a122f8cf71e03
+            name: date
+            value: "{{ date }}"
+            description: ""
+            disabled: true
+          - id: pair_f58a5f86992c495a8a5f3981d05e981d
+            name: available
+            value: "true"
+            description: ""
+            disabled: true
+        headers:
+          - name: Accept
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Health
+    meta:
+      id: fld_fe05e513241f464bb35feb9deb69865d
+      created: 0
+      modified: 0
+      sortKey: -1756503779907
+      description: ""
+    children:
+      - url: "{{ base_url }}/up"
+        name: GET /up (Health)
+        meta:
+          id: req_44080f2e6329430083cd708e23fddbd1
+          created: 0
+          modified: 0
+          isPrivate: false
+          description: ""
+          sortKey: 0
+        method: GET
+        headers:
+          - name: Accept
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_730afcca282fe88f0cb68d17f414ef96b5bffaad
+    created: 1756503779913
+    modified: 1756928976680
+  cookies:
+    - key: XSRF-TOKEN
+      value: eyJpdiI6IndUM2w3c0tLUzZTUlhIWXdYYXZqWlE9PSIsInZhbHVlIjoibFNUOStqRHlCNHlabHI3WDY1Vk04bFFYUlJ2TFgvZExGWnE4MlFxQ3pnUjEvTTRNOTNlUGZTdWJveEtmc2JNUCtjWGpud3BvaFdYN1lhUGtvS1lrMElLemZSTTBwd0FLS3dTakozcnNISHVtU3dDeEJRK2s2dGNaSlJubGdBbHMiLCJtYWMiOiIzNzAxNjBiNGVhMDI3ZDk3OTU5OGQyMTA1ODg2ZGI1MzEyZGMxMTcxMTRlNWNiMjJlOWQ5NTM4N2QyNGFkOWViIiwidGFnIjoiIn0%3D
+      maxAge: 7200
+      domain: localhost
+      path: /
+      hostOnly: true
+      creation: 2025-09-01T15:41:28.123Z
+      lastAccessed: 2025-09-03T19:49:36.679Z
+      sameSite: lax
+      id: 4d8efeb0-8d66-48a2-baa9-bcd28ff92d59
+    - key: telemedicinescheduler-session
+      value: eyJpdiI6Ino0R1dFcjVyYk4ybjVWWXEzRHE5aVE9PSIsInZhbHVlIjoiZEV4S2pOVGJ2SjE5VzBIQk40ZlVic2U4SVZqMVZNMTRoN3EyVE1ZMHNPeXdJaHdRZTlLYkovclErVkF0d25FWVZNNElidzlpdTE0NnJHWFJkWFM1Sk94SDlBa3pJSWo1Sjd4YmhqY1RuSlVnL3pRQVo1WFl3R0d5alhxR0dqMWEiLCJtYWMiOiIwNmJjMTAwNTJkZTJmNThmNDY0YjI2ODJhZTEzODVlODcwN2Q0YmExMjU4ZTY5YWUxZDdlOTBjZjhmYWY0ZWIxIiwidGFnIjoiIn0%3D
+      maxAge: 7200
+      domain: localhost
+      path: /
+      httpOnly: true
+      hostOnly: true
+      creation: 2025-09-01T15:41:28.125Z
+      lastAccessed: 2025-09-03T19:49:36.680Z
+      sameSite: lax
+      id: e3d5a788-e98c-4fec-8c74-e16e47ddcf78
+environments:
+  name: Base Environment
+  meta:
+    id: env_ed63762861db4f9297b22619fe8fd119
+    created: 0
+    modified: 1756928958440
+    isPrivate: false
+  data:
+    base_url: http://localhost
+    doctor_id: 9fcaaadc-1057-4094-b606-1196829532b9
+    appointment_id: 9fcab06a-5241-42e9-b9cd-0f36ec7008df
+    date: 2025-09-03
