@@ -12,6 +12,7 @@ return [
     'something_went_wrong' => 'Ups! Etwas ist schief gelaufen.',
     'no_content_found' => 'Kein Inhalt gefunden',
 
+    'not_found' => 'Nicht gefunden',
     'internal_error' => 'Interner Serverfehler.',
     'query_error' => 'Es ist ein Datenbankfehler aufgetreten.',
     'file_too_large' => 'Die angehängte Datei ist zu groß. Maximal zulässig ist :size.',

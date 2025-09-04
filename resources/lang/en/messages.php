@@ -12,6 +12,7 @@ return [
     'something_went_wrong' => 'Oops! Something went wrong.',
     'no_content_found' => 'No Content Found',
 
+    'not_found' => 'Not Found',
     'internal_error' => 'Internal server error.',
     'query_error' => 'A database error occurred.',
     'file_too_large' => 'The attached file is too large. Maximum allowed size is :size.',
